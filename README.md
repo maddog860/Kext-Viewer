@@ -1,4 +1,4 @@
-# Kext Monitor — v0.1 prototype
+# Kext Viewer — v0.1 prototype
 
 Target: Intel macOS Sonoma 14; local, menu-bar-only AppKit utility.
 
