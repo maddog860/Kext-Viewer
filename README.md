@@ -1,10 +1,10 @@
-# Kext Viewer — v0.1 Beta
+# Kext Viewer — v0.1 prototype
 
-Target: Intel macOS Sonoma 14; local, menu-bar-only AppKit utility.
+Target: Intel macOS Sonoma 14 or later; local, menu-bar-only AppKit utility.
 
 ## Build and launch
 
-Extract the ZIP to a new folder of your choice. Open Terminal in the extracted `KextMonitor-v0.1` folder and run:
+Extract the ZIP to a new folder of your choice. Open Terminal in the extracted `KextViewer-v0.1-source` folder and run:
 
 ```sh
 /bin/bash build.sh
@@ -14,7 +14,7 @@ Requires Apple's macOS Swift compiler (Xcode or Command Line Tools already insta
 
 ## Use
 
-- Click the menu-bar box icon for the short bundle-identifier suffix and loaded version.
+- Click the menu-bar floppy disk icon for the short bundle-identifier suffix and loaded version.
 - Hold Option while clicking for the UUID reported by kmutil, when available.
 - Click an entry to copy its full identifier and version (plus UUID in advanced view).
 - Toggle Apple-prefix entries, refresh, copy the displayed list, or quit.
@@ -28,7 +28,7 @@ The only runtime subprocess is `/usr/bin/kmutil showloaded`, run directly withou
 
 - Parser compiled and synthetic fixture tests passed using Swift on Linux.
 - Swift source syntax parsed successfully on Linux.
-- AppKit linking, menu positioning, Option-click, and actual Sonoma kmutil output have not yet been verified on macOS. This is a source prototype, not a tested macOS binary. If kmutil itself hangs, the current one-shot worker waits for it; a timeout can be added if necessary after initial testing. The menu is opened after the query completes.
+- The original Kext Monitor build was reported working on Intel Sonoma and Sequoia with SIP enabled. This renamed source revision with the floppy disk icon still needs native macOS build and runtime verification. If kmutil itself hangs, the current one-shot worker waits for it; a timeout can be added if necessary after initial testing. The menu is opened after the query completes.
 - The parser reports unrecognized numeric rows and does not fabricate missing UUIDs. It is based on the standard documented output format, not a private API.
 
 Optional parser tests on macOS, from the extracted directory (creates a new temporary test folder):
