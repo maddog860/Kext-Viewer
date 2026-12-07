@@ -20,6 +20,9 @@ Requires Apple's macOS Swift compiler (Xcode or Command Line Tools already insta
 - Toggle Apple-prefix entries, refresh, copy the displayed list, or quit.
 - The filter is based on the `com.apple.` identifier prefix, not signing identity. Short names are inferred from the identifier, not read from a kext bundle; full identifiers are available in tooltips and clipboard output.
 
+## macOS Signing and Distribution Testing
+Kext Viewer is ad hoc signed and is not notarized by Apple. macOS may display a security warning when the application is downloaded. Sentinel was used during local distribution testing. It is not bundled with Kext Viewer, is not part of its source code, and is not a runtime dependency. Local operation was verified with Gatekeeper and System Integrity Protection (SIP) enabled.
+
 ## Design boundaries
 
 The only runtime subprocess is `/usr/bin/kmutil showloaded`, run directly without a shell when the user clicks or refreshes. The app reads its output, discards addresses and other unused fields, and displays results. It never accesses EFI, configuration files, kernel memory directly, or kext files. No networking code, telemetry, privileged helpers, launch agents, background polling, or persistent data storage. Clipboard writes occur only on explicit copy actions. The app stays in the menu bar until Quit; it does not automatically launch at login. SIP changes are not part of the design.
